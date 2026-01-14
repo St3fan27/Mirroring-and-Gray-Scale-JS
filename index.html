@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema 3 - Procesare Imagini JS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .button-group {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: white;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+        }
+        #btn-load {
+            background-color: #007bff; 
+        }
+        #btn-load:hover {
+            background-color: #0056b3;
+        }
+        #btn-process {
+            background-color: #28a745; 
+        }
+        #btn-process:hover {
+            background-color: #218838;
+        }
+        #btn-process:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        #json-container {
+            background: #eef;
+            padding: 10px;
+            border: 1px solid #ccd;
+            white-space: pre-wrap; 
+            max-height: 150px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        canvas {
+            border: 2px solid #333;
+            display: block;
+            margin-bottom: 20px;
+            max-width: 100%;
+        }
+        #time-log {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Proiect Procesare Imagini</h1>
+    
+    <div class="button-group">
+        <button id="btn-load" onclick="onGenerateImage()">1. Generează Imagine</button>
+        <button id="btn-process" onclick="onFormatImage()" disabled>2. Formatează Imagine</button>
+    </div>
+
+    <h3>Date JSON (API Dog):</h3>
+    <div id="json-container">Apăsați "Generează Imagine" pentru a încărca datele...</div>
+
+    <h3>Canvas (Procesare Vizuală):</h3>
+    <canvas id="myCanvas" width="600" height="400"></canvas>
+
+    <h3>Statistici Execuție:</h3>
+    <div id="time-log"></div>
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
